@@ -1,0 +1,30 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "torch": "2.14.1+cu126",
+  "python": "3.12.16",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "args": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "tasks": [
+      "qasper",
+      "hotpotqa",
+      "multifieldqa_en",
+      "passage_retrieval_en",
+      "gsm8k"
+    ],
+    "n_eval": 30,
+    "n_calib": 4,
+    "max_context": 6000,
+    "bits": [
+      8,
+      4,
+      2
+    ],
+    "window": 64,
+    "group": 32,
+    "protect": 0.02,
+    "decompose": true,
+    "out": "results"
+  },
+  "time": "2026-12-09 14:59:51"
+}

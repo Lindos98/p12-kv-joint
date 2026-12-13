@@ -1,0 +1,19 @@
+task,budget,both,lost context
+gsm8k,0.2213,1,1
+gsm8k,0.3411,0,4
+gsm8k,1.0,17,0
+hotpotqa,0.1967,0,3
+hotpotqa,0.3203,0,1
+hotpotqa,1.0,8,0
+multifieldqa_en,0.1977,0,4
+multifieldqa_en,0.3212,0,4
+multifieldqa_en,0.568,0,3
+multifieldqa_en,1.0,11,0
+passage_retrieval_en,0.1963,0,2
+passage_retrieval_en,0.3199,0,2
+passage_retrieval_en,0.5673,0,1
+passage_retrieval_en,1.0,14,0
+qasper,0.1978,0,3
+qasper,0.3212,0,3
+qasper,0.5681,0,1
+qasper,1.0,7,0

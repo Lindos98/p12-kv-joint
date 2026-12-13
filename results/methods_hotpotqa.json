@@ -1,0 +1,1535 @@
+[
+ {
+  "method": "full",
+  "budget": 1.0,
+  "configs": null,
+  "protect": 0
+ },
+ {
+  "method": "q_only",
+  "budget": 0.5674818840579711,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "r_only",
+  "budget": 0.5674818840579711,
+  "configs": [
+   {
+    "keep": 0.5674818840579711,
+    "bits": 16
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "uniform",
+  "budget": 0.5674818840579711,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint",
+  "budget": 0.5674818840579711,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_R",
+  "budget": 0.5674818840579711,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_Q",
+  "budget": 0.5674818840579711,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_protect",
+  "budget": 0.5674818840579711,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ],
+  "protect": 0.02
+ },
+ {
+  "method": "q_only",
+  "budget": 0.3203097384234712,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 4
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "r_only",
+  "budget": 0.3203097384234712,
+  "configs": [
+   {
+    "keep": 0.3203097384234712,
+    "bits": 16
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "uniform",
+  "budget": 0.3203097384234712,
+  "configs": [
+   {
+    "keep": 0.5,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint",
+  "budget": 0.3203097384234712,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_R",
+  "budget": 0.3203097384234712,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_Q",
+  "budget": 0.3203097384234712,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_protect",
+  "budget": 0.3203097384234712,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   }
+  ],
+  "protect": 0.02
+ },
+ {
+  "method": "q_only",
+  "budget": 0.1967236656062213,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 2
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "r_only",
+  "budget": 0.1967236656062213,
+  "configs": [
+   {
+    "keep": 0.1967236656062213,
+    "bits": 16
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "uniform",
+  "budget": 0.1967236656062213,
+  "configs": [
+   {
+    "keep": 0.25,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint",
+  "budget": 0.1967236656062213,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.15,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_R",
+  "budget": 0.1967236656062213,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 16
+   },
+   {
+    "keep": 0.75,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.15,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.25,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.35,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   },
+   {
+    "keep": 0.5,
+    "bits": 16
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_Q",
+  "budget": 0.1967236656062213,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "joint_protect",
+  "budget": 0.1967236656062213,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   }
+  ],
+  "protect": 0.02
+ }
+]

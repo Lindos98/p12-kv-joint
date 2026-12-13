@@ -1,0 +1,310 @@
+...........                                                              [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fire/core.py:59
+  /home/kunet.ae/100069999/p12-kv-joint/.venv/lib/python3.12/site-packages/fire/core.py:59: DeprecationWarning: 'pipes' is deprecated and slated for removal in Python 3.13
+    import pipes
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1 warning in 19.85s
+fp16 full            5.86 MB  dequant   0.000 ms  attend   0.623 ms   (one layer, cuda)
+fp16 keep 0.5        2.93 MB  dequant   0.000 ms  attend   0.327 ms   (one layer, cuda)
+fp16 keep 0.25       1.46 MB  dequant   0.000 ms  attend   0.175 ms   (one layer, cuda)
+fp16 keep 0.125      0.73 MB  dequant   0.000 ms  attend   0.085 ms   (one layer, cuda)
+int8                 3.30 MB  dequant   0.084 ms  attend   0.622 ms   (one layer, cuda)
+int4                 1.83 MB  dequant   0.264 ms  attend   0.589 ms   (one layer, cuda)
+int2                 1.10 MB  dequant   0.388 ms  attend   0.568 ms   (one layer, cuda)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[qasper] 1/30 done
+[qasper] 2/30 done
+[qasper] 3/30 done
+[qasper] 4/30 done
+[qasper] 5/30 done
+[qasper] 6/30 done
+[qasper] 7/30 done
+[qasper] 8/30 done
+[qasper] 9/30 done
+[qasper] 10/30 done
+[qasper] 11/30 done
+[qasper] 12/30 done
+[qasper] 13/30 done
+[qasper] 14/30 done
+[qasper] 15/30 done
+[qasper] 16/30 done
+[qasper] 17/30 done
+[qasper] 18/30 done
+[qasper] 19/30 done
+[qasper] 20/30 done
+[qasper] 21/30 done
+[qasper] 22/30 done
+[qasper] 23/30 done
+[qasper] 24/30 done
+[qasper] 25/30 done
+[qasper] 26/30 done
+[qasper] 27/30 done
+[qasper] 28/30 done
+[qasper] 29/30 done
+[qasper] 30/30 done
+[hotpotqa] 1/30 done
+[hotpotqa] 2/30 done
+[hotpotqa] 3/30 done
+[hotpotqa] 4/30 done
+[hotpotqa] 5/30 done
+[hotpotqa] 6/30 done
+[hotpotqa] 7/30 done
+[hotpotqa] 8/30 done
+[hotpotqa] 9/30 done
+[hotpotqa] 10/30 done
+[hotpotqa] 11/30 done
+[hotpotqa] 12/30 done
+[hotpotqa] 13/30 done
+[hotpotqa] 14/30 done
+[hotpotqa] 15/30 done
+[hotpotqa] 16/30 done
+[hotpotqa] 17/30 done
+[hotpotqa] 18/30 done
+[hotpotqa] 19/30 done
+[hotpotqa] 20/30 done
+[hotpotqa] 21/30 done
+[hotpotqa] 22/30 done
+[hotpotqa] 23/30 done
+[hotpotqa] 24/30 done
+[hotpotqa] 25/30 done
+[hotpotqa] 26/30 done
+[hotpotqa] 27/30 done
+[hotpotqa] 28/30 done
+[hotpotqa] 29/30 done
+[hotpotqa] 30/30 done
+[multifieldqa_en] 1/30 done
+[multifieldqa_en] 2/30 done
+[multifieldqa_en] 3/30 done
+[multifieldqa_en] 4/30 done
+[multifieldqa_en] 5/30 done
+[multifieldqa_en] 6/30 done
+[multifieldqa_en] 7/30 done
+[multifieldqa_en] 8/30 done
+[multifieldqa_en] 9/30 done
+[multifieldqa_en] 10/30 done
+[multifieldqa_en] 11/30 done
+[multifieldqa_en] 12/30 done
+[multifieldqa_en] 13/30 done
+[multifieldqa_en] 14/30 done
+[multifieldqa_en] 15/30 done
+[multifieldqa_en] 16/30 done
+[multifieldqa_en] 17/30 done
+[multifieldqa_en] 18/30 done
+[multifieldqa_en] 19/30 done
+[multifieldqa_en] 20/30 done
+[multifieldqa_en] 21/30 done
+[multifieldqa_en] 22/30 done
+[multifieldqa_en] 23/30 done
+[multifieldqa_en] 24/30 done
+[multifieldqa_en] 25/30 done
+[multifieldqa_en] 26/30 done
+[multifieldqa_en] 27/30 done
+[multifieldqa_en] 28/30 done
+[multifieldqa_en] 29/30 done
+[multifieldqa_en] 30/30 done
+[passage_retrieval_en] 1/30 done
+[passage_retrieval_en] 2/30 done
+[passage_retrieval_en] 3/30 done
+[passage_retrieval_en] 4/30 done
+[passage_retrieval_en] 5/30 done
+[passage_retrieval_en] 6/30 done
+[passage_retrieval_en] 7/30 done
+[passage_retrieval_en] 8/30 done
+[passage_retrieval_en] 9/30 done
+[passage_retrieval_en] 10/30 done
+[passage_retrieval_en] 11/30 done
+[passage_retrieval_en] 12/30 done
+[passage_retrieval_en] 13/30 done
+[passage_retrieval_en] 14/30 done
+[passage_retrieval_en] 15/30 done
+[passage_retrieval_en] 16/30 done
+[passage_retrieval_en] 17/30 done
+[passage_retrieval_en] 18/30 done
+[passage_retrieval_en] 19/30 done
+[passage_retrieval_en] 20/30 done
+[passage_retrieval_en] 21/30 done
+[passage_retrieval_en] 22/30 done
+[passage_retrieval_en] 23/30 done
+[passage_retrieval_en] 24/30 done
+[passage_retrieval_en] 25/30 done
+[passage_retrieval_en] 26/30 done
+[passage_retrieval_en] 27/30 done
+[passage_retrieval_en] 28/30 done
+[passage_retrieval_en] 29/30 done
+[passage_retrieval_en] 30/30 done
+[gsm8k] 1/30 done
+[gsm8k] 2/30 done
+[gsm8k] 3/30 done
+[gsm8k] 4/30 done
+[gsm8k] 5/30 done
+[gsm8k] 6/30 done
+[gsm8k] 7/30 done
+[gsm8k] 8/30 done
+[gsm8k] 9/30 done
+[gsm8k] 10/30 done
+[gsm8k] 11/30 done
+[gsm8k] 12/30 done
+[gsm8k] 13/30 done
+[gsm8k] 14/30 done
+[gsm8k] 15/30 done
+[gsm8k] 16/30 done
+[gsm8k] 17/30 done
+[gsm8k] 18/30 done
+[gsm8k] 19/30 done
+[gsm8k] 20/30 done
+[gsm8k] 21/30 done
+[gsm8k] 22/30 done
+[gsm8k] 23/30 done
+[gsm8k] 24/30 done
+[gsm8k] 25/30 done
+[gsm8k] 26/30 done
+[gsm8k] 27/30 done
+[gsm8k] 28/30 done
+[gsm8k] 29/30 done
+[gsm8k] 30/30 done
+                task        method  budget  score  n  bytes_frac  prefill_s  decode_ms  peak_mem_mb
+               gsm8k          full  1.0000   56.7 30    1.000000   0.081445  24.396301   3071.43311
+               gsm8k         joint  0.2213   53.3 30    0.222200   0.121829  24.468937   3050.20557
+               gsm8k         joint  0.3411   50.0 30    0.342900   0.121963  24.421331   3056.47119
+               gsm8k         joint  0.5808   56.7 30    0.573800   0.106469  24.422779   3069.83643
+               gsm8k       joint_Q  0.2213   53.3 30    0.533000   0.103633  24.293415   3071.43311
+               gsm8k       joint_Q  0.3411   56.7 30    0.575500   0.103650  24.287154   3071.43311
+               gsm8k       joint_Q  0.5808   56.7 30    0.598800   0.102919  24.314188   3071.43311
+               gsm8k       joint_R  0.2213   53.3 30    0.406900   0.102418  24.452525   3050.20557
+               gsm8k       joint_R  0.3411   50.0 30    0.582000   0.102436  24.430286   3056.47119
+               gsm8k       joint_R  0.5808   56.7 30    0.955400   0.087501  24.422423   3069.83643
+               gsm8k joint_protect  0.2213   50.0 30    0.224700   0.124698  24.415682   3053.59229
+               gsm8k joint_protect  0.3411   50.0 30    0.342800   0.124805  24.397216   3058.45557
+               gsm8k joint_protect  0.5808   56.7 30    0.583200   0.124658  24.397480   3070.79443
+               gsm8k        q_only  0.2213   53.3 30    0.227300   0.103585  24.301752   3071.43311
+               gsm8k        q_only  0.3411   56.7 30    0.346200   0.103575  24.304373   3071.43311
+               gsm8k        q_only  0.5808   56.7 30    0.584000   0.103699  24.329498   3071.43311
+               gsm8k        r_only  0.2213   43.3 30    0.221500   0.103004  24.372791   3043.56982
+               gsm8k        r_only  0.3411   56.7 30    0.341500   0.103103  24.371679   3047.86279
+               gsm8k        r_only  0.5808   46.7 30    0.580600   0.103115  24.379733   3056.42139
+               gsm8k       uniform  0.2213   56.7 30    0.218700   0.122437  24.363670   3048.16357
+               gsm8k       uniform  0.3411   53.3 30    0.302900   0.122444  24.338968   3053.52295
+               gsm8k       uniform  0.5808   56.7 30    0.584000   0.103655  24.325120   3071.43311
+            hotpotqa          full  1.0000   31.1 30    1.000000   0.475710  25.413542   3501.08838
+            hotpotqa         joint  0.1967   25.0 30    0.196227   0.513735  25.504329   3401.93604
+            hotpotqa         joint  0.3203   27.8 30    0.318120   0.515746  25.314265   3440.94385
+            hotpotqa         joint  0.5675   31.3 30    0.553363   0.503581  25.377178   3492.58057
+            hotpotqa       joint_Q  0.1967   30.9 30    0.541123   0.497520  25.384071   3500.68213
+            hotpotqa       joint_Q  0.3203   31.1 30    0.550010   0.497348  25.371042   3500.68213
+            hotpotqa       joint_Q  0.5675   30.9 30    0.598563   0.496438  25.367081   3501.18213
+            hotpotqa       joint_R  0.1967   25.0 30    0.374993   0.497509  25.521078   3404.00439
+            hotpotqa       joint_R  0.3203   27.8 30    0.583903   0.498686  25.317445   3439.85791
+            hotpotqa       joint_R  0.5675   31.3 30    0.919610   0.485336  25.371687   3493.76221
+            hotpotqa joint_protect  0.1967   30.4 30    0.195323   0.517899  25.328819   3434.95947
+            hotpotqa joint_protect  0.3203   28.8 30    0.318327   0.519796  25.321125   3458.83252
+            hotpotqa joint_protect  0.5675   31.1 30    0.566310   0.523087  25.375820   3499.17822
+            hotpotqa        q_only  0.1967   20.2 30    0.197023   0.497257  25.359760   3500.68213
+            hotpotqa        q_only  0.3203   30.4 30    0.320520   0.497202  25.369249   3500.68213
+            hotpotqa        q_only  0.5675   30.9 30    0.567693   0.497615  25.372159   3500.68213
+            hotpotqa        r_only  0.1967   25.0 30    0.196710   0.497735  25.447511   3367.85400
+            hotpotqa        r_only  0.3203   31.4 30    0.320297   0.497835  25.502185   3388.14307
+            hotpotqa        r_only  0.5675   28.9 30    0.567500   0.498249  25.308181   3436.30420
+            hotpotqa       uniform  0.1967   26.3 30    0.145697   0.514216  25.490127   3376.60400
+            hotpotqa       uniform  0.3203   30.0 30    0.286387   0.514535  25.352459   3419.24463
+            hotpotqa       uniform  0.5675   30.9 30    0.567693   0.497467  25.365915   3500.68213
+     multifieldqa_en          full  1.0000   41.9 30    1.000000   0.427860  25.380744   3501.08838
+     multifieldqa_en         joint  0.1977   36.0 30    0.196160   0.467358  25.387950   3404.42627
+     multifieldqa_en         joint  0.3212   41.3 30    0.320123   0.469115  25.301706   3440.18994
+     multifieldqa_en         joint  0.5680   38.5 30    0.559240   0.455280  25.343121   3492.00049
+     multifieldqa_en       joint_Q  0.1977   41.9 30    0.533340   0.449814  25.332680   3500.68213
+     multifieldqa_en       joint_Q  0.3212   41.9 30    0.550983   0.449841  25.305687   3500.68213
+     multifieldqa_en       joint_Q  0.5680   41.9 30    0.599427   0.448468  25.345487   3501.27588
+     multifieldqa_en       joint_R  0.1977   36.0 30    0.376807   0.449482  25.381611   3406.91650
+     multifieldqa_en       joint_R  0.3212   41.3 30    0.585707   0.450602  25.300562   3437.78760
+     multifieldqa_en       joint_R  0.5680   38.5 30    0.928587   0.436635  25.361366   3493.34033
+     multifieldqa_en joint_protect  0.1977   40.7 30    0.197327   0.471438  25.316537   3437.49463
+     multifieldqa_en joint_protect  0.3212   38.3 30    0.321503   0.473768  25.287473   3462.83838
+     multifieldqa_en joint_protect  0.5680   41.8 30    0.567267   0.476357  25.366948   3499.17822
+     multifieldqa_en        q_only  0.1977   40.3 30    0.198760   0.449696  25.308839   3500.68213
+     multifieldqa_en        q_only  0.3212   42.3 30    0.322003   0.449718  25.331000   3500.68213
+     multifieldqa_en        q_only  0.5680   41.9 30    0.568620   0.449801  25.336904   3500.68213
+     multifieldqa_en        r_only  0.1977   30.6 30    0.197710   0.450072  25.420096   3368.01807
+     multifieldqa_en        r_only  0.3212   35.8 30    0.321183   0.450401  25.486667   3388.27979
+     multifieldqa_en        r_only  0.5680   44.5 30    0.568017   0.450506  25.305992   3436.31885
+     multifieldqa_en       uniform  0.1977   34.0 30    0.146663   0.467687  25.439289   3376.60400
+     multifieldqa_en       uniform  0.3212   42.8 30    0.287347   0.468192  25.314351   3419.24463
+     multifieldqa_en       uniform  0.5680   41.9 30    0.568620   0.449767  25.326320   3500.68213
+passage_retrieval_en          full  1.0000   46.7 30    1.000000   0.500018  25.522854   3501.09033
+passage_retrieval_en         joint  0.1963   40.0 30    0.194400   0.537483  25.545172   3400.94775
+passage_retrieval_en         joint  0.3199   40.0 30    0.311700   0.538564  25.343273   3438.98877
+passage_retrieval_en         joint  0.5673   43.3 30    0.558400   0.529099  25.442425   3492.26611
+passage_retrieval_en       joint_Q  0.1963   46.7 30    0.549600   0.522034  25.408759   3500.68408
+passage_retrieval_en       joint_Q  0.3199   46.7 30    0.549600   0.521947  25.420392   3500.68408
+passage_retrieval_en       joint_Q  0.5673   46.7 30    0.613600   0.519809  25.427302   3500.34033
+passage_retrieval_en       joint_R  0.1963   40.0 30    0.360700   0.521333  25.527746   3402.23096
+passage_retrieval_en       joint_R  0.3199   40.0 30    0.573200   0.521942  25.332182   3441.45166
+passage_retrieval_en       joint_R  0.5673   43.3 30    0.901800   0.511564  25.427414   3491.56689
+passage_retrieval_en joint_protect  0.1963   36.7 30    0.194200   0.540924  25.375298   3426.74658
+passage_retrieval_en joint_protect  0.3199   43.3 30    0.317900   0.543586  25.321750   3456.71729
+passage_retrieval_en joint_protect  0.5673   43.3 30    0.560900   0.547226  25.476904   3498.92627
+passage_retrieval_en        q_only  0.1963   20.0 30    0.196300   0.521741  25.400808   3500.68408
+passage_retrieval_en        q_only  0.3199   46.7 30    0.319900   0.521586  25.432114   3500.68408
+passage_retrieval_en        q_only  0.5673   46.7 30    0.567300   0.522251  25.443948   3500.68408
+passage_retrieval_en        r_only  0.1963   30.0 30    0.196300   0.522285  25.568024   3367.80127
+passage_retrieval_en        r_only  0.3199   33.3 30    0.320000   0.522337  25.336952   3388.09033
+passage_retrieval_en        r_only  0.5673   40.0 30    0.567300   0.522434  25.393992   3436.30127
+passage_retrieval_en       uniform  0.1963   33.3 30    0.145300   0.537811  25.563674   3376.60596
+passage_retrieval_en       uniform  0.3199   40.0 30    0.286000   0.538417  25.389015   3419.24658
+passage_retrieval_en       uniform  0.5673   46.7 30    0.567300   0.521595  25.413762   3500.68408
+              qasper          full  1.0000   34.3 30    1.000000   0.377953  25.395071   3501.08838
+              qasper         joint  0.1978   26.6 30    0.197717   0.419132  25.443615   3401.20361
+              qasper         joint  0.3212   23.6 30    0.317550   0.418202  25.376551   3436.06689
+              qasper         joint  0.5681   26.9 30    0.555973   0.405823  25.307096   3478.60596
+              qasper       joint_Q  0.1978   34.0 30    0.551083   0.399933  25.279172   3500.68213
+              qasper       joint_Q  0.3212   34.4 30    0.568700   0.399990  25.294045   3500.68213
+              qasper       joint_Q  0.5681   34.3 30    0.691927   0.394060  25.277918   3501.18213
+              qasper       joint_R  0.1978   26.6 30    0.367860   0.400479  25.435890   3400.76416
+              qasper       joint_R  0.3212   23.7 30    0.553577   0.399453  25.386528   3434.19775
+              qasper       joint_R  0.5681   27.0 30    0.825003   0.391678  25.303865   3477.53955
+              qasper joint_protect  0.1978   22.9 30    0.195080   0.422698  25.388765   3426.67236
+              qasper joint_protect  0.3212   24.2 30    0.316747   0.423743  25.338568   3453.96338
+              qasper joint_protect  0.5681   29.8 30    0.567417   0.424647  25.298438   3496.33838
+              qasper        q_only  0.1978   30.9 30    0.198917   0.399787  25.299077   3500.68213
+              qasper        q_only  0.3212   33.1 30    0.322160   0.399744  25.255342   3500.68213
+              qasper        q_only  0.5681   34.4 30    0.568700   0.400088  25.283023   3500.68213
+              qasper        r_only  0.1978   16.4 30    0.197807   0.401400  25.452907   3368.04541
+              qasper        r_only  0.3212   26.5 30    0.321243   0.401339  25.431627   3388.27979
+              qasper        r_only  0.5681   27.7 30    0.568133   0.401586  25.305777   3436.32373
+              qasper       uniform  0.1978   21.3 30    0.146783   0.419787  25.405090   3376.60400
+              qasper       uniform  0.3212   27.5 30    0.287430   0.419713  25.307452   3419.24463
+              qasper       uniform  0.5681   34.4 30    0.568700   0.399937  25.280332   3500.68213
+
+Failure breakdown (examples full gets right, joint gets wrong):
+ cause                        both  lost context
+task                 budget                    
+gsm8k                0.2213     1             1
+                     0.3411     0             4
+                     1.0000    17             0
+hotpotqa             0.1967     0             3
+                     0.3203     0             1
+                     1.0000     8             0
+multifieldqa_en      0.1977     0             4
+                     0.3212     0             4
+                     0.5680     0             3
+                     1.0000    11             0
+passage_retrieval_en 0.1963     0             2
+                     0.3199     0             2
+                     0.5673     0             1
+                     1.0000    14             0
+qasper               0.1978     0             3
+                     0.3212     0             3
+                     0.5681     0             1
+                     1.0000     7             0
+attn fp16                          AI=   6.00  roof=  5.40 TF/s  t>=   191.1 us  (memory-bound)
+attn r_only keep 0.32              AI=   6.00  roof=  5.40 TF/s  t>=    61.2 us  (memory-bound)
+attn q_only 4-bit                  AI=  18.75  roof= 16.88 TF/s  t>=    61.2 us  (memory-bound)
+attn joint B2                      AI=  11.49  roof= 10.34 TF/s  t>=    37.4 us  (memory-bound)
+attn joint B2, unfused             AI=   2.38  roof=  2.14 TF/s  t>=   180.8 us  (memory-bound)
+step B=1 fp16                      AI=   1.26  roof=  1.14 TF/s  t>=  3621.3 us  (memory-bound)
+step B=1 joint B2                  AI=   1.11  roof=  1.00 TF/s  t>=  3467.6 us  (memory-bound)
+step B=16 fp16                     AI=  11.29  roof= 10.16 TF/s  t>=  6488.5 us  (memory-bound)
+step B=16 joint B2                 AI=  15.33  roof= 13.80 TF/s  t>=  4029.1 us  (memory-bound)
+Done. Main figure: results/fig_quality_vs_bytes.png
