@@ -1,0 +1,386 @@
+[
+ {
+  "budget": 0.5808314552479072,
+  "proxy": "question",
+  "uniform_fair": {
+   "keep": 1.0,
+   "bits": 8
+  },
+  "uniform_fair_objective": 0.08897100243484601,
+  "uniform_fair_bytes": 0.5808314552479072,
+  "joint_objective": 0.09040017559891567,
+  "joint_fair_objective": 0.08897100243484601,
+  "joint_fair_bytes": 0.5808314552479071,
+  "joint_fair_source": "fallback1",
+  "joint_fair_configs": [
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ]
+ },
+ {
+  "budget": 0.34113409529942046,
+  "proxy": "question",
+  "uniform_fair": {
+   "keep": 0.5737282678686413,
+   "bits": 8
+  },
+  "uniform_fair_objective": 1.38873102189973,
+  "uniform_fair_bytes": 0.3408523824855119,
+  "joint_objective": 0.6550093169207685,
+  "joint_fair_objective": 0.6206329061533324,
+  "joint_fair_bytes": 0.34002305445681164,
+  "joint_fair_source": "lagrangian",
+  "joint_fair_configs": [
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.5737282678686413,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   }
+  ]
+ },
+ {
+  "budget": 0.22128541532517707,
+  "proxy": "question",
+  "uniform_fair": {
+   "keep": 0.360592401802962,
+   "bits": 8
+  },
+  "uniform_fair_objective": 2.2240975121967494,
+  "uniform_fair_bytes": 0.22118480360592402,
+  "joint_objective": 1.4605271689360961,
+  "joint_fair_objective": 1.4605271689360961,
+  "joint_fair_bytes": 0.22073348817956032,
+  "joint_fair_source": "fallback0",
+  "joint_fair_configs": [
+   {
+    "keep": 0.25,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 4
+   },
+   {
+    "keep": 0.5,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.15,
+    "bits": 8
+   },
+   {
+    "keep": 1.0,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.75,
+    "bits": 4
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.25,
+    "bits": 8
+   },
+   {
+    "keep": 0.35,
+    "bits": 8
+   },
+   {
+    "keep": 0.5,
+    "bits": 4
+   }
+  ]
+ }
+]

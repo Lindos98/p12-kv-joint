@@ -1,0 +1,35 @@
+[
+ {
+  "method": "uniform_fair",
+  "budget": 0.5680419018882616,
+  "configs": [
+   {
+    "keep": 1.0,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "uniform_fair",
+  "budget": 0.32115656024917266,
+  "configs": [
+   {
+    "keep": 0.5608331711115437,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ },
+ {
+  "method": "uniform_fair",
+  "budget": 0.1977138894296282,
+  "configs": [
+   {
+    "keep": 0.34163908896242945,
+    "bits": 8
+   }
+  ],
+  "protect": 0.0
+ }
+]
