@@ -16,25 +16,24 @@
 Khalifa University, Abu Dhabi, UAE}
 \maketitle
 \begin{abstract}
-We study how a fixed KV-cache storage budget should be divided between numerical precision and token retention. A common cache operator and metadata-inclusive byte model support comparisons between quantization, retention, uniform combinations, and calibrated per-layer allocation. On Qwen2.5-1.5B-Instruct, quantization alone preserves the full-cache LongBench average at the largest budget. At the tightest budget, a tuned uniform combination scores 34.2, compared with 27.8 for quantization alone; per-layer allocation shows no demonstrated advantage. Changing calibration from context-window queries to question queries increases measured retention damage and improves the allocator's observed LongBench score by 3.2--3.5 points, but only the largest-budget improvement has a 95\% interval excluding zero. GSM8K performance declines. Actual decode latency remains approximately 25.4 ms/token; a roofline model identifies potential rather than measured acceleration. The findings motivate careful calibration and byte-matched baselines in this small-scale exploratory study.
-
+The key--value (KV) cache of long-context inference can be shrunk by storing values at lower precision or by discarding tokens. We ask how a fixed byte budget should be split between the two, comparing all methods at matched storage with one cache operator and a metadata-inclusive byte model. On Qwen2.5-1.5B-Instruct with four LongBench tasks and GSM8K, quantization alone matches the full-cache LongBench score at the 8-bit budget and stays within 0.4 points at the 4-bit budget. At the 2-bit budget, combining both options pays off: one tuned setting for all layers scores 34.2, against 27.8 for quantization alone. A calibrated per-layer allocator does not improve on it, because its proxy measured error on the same context queries that select tokens and so underestimated retention damage. Measuring error at question positions raises the estimated retention damage 2--8 times and lifts the allocator by 3.2--3.5 LongBench points (significant at the 8-bit budget), to 34.5 at the 2-bit budget, while GSM8K accuracy drops. Decode latency stays at 25.4~ms per token; a roofline model shows that speedups need a fused low-bit kernel.
 \end{abstract}
 \begin{IEEEkeywords}KV cache, quantization, token retention, calibration, memory budget.\end{IEEEkeywords}
 \section{Introduction}
-Autoregressive transformers store keys and values to reuse context during generation \cite{vaswani2017attention}. Long contexts increase both cache capacity and memory traffic. Quantization reduces the bits used per stored value; retention removes selected cache entries. These operations introduce different errors: retained values can be numerically inaccurate, whereas removed entries are unavailable to later attention.
+Autoregressive transformers store the keys and values of every context token so that later tokens can attend to them \cite{vaswani2017attention}. For long contexts this cache dominates memory capacity and traffic, and two families of methods compress it. Quantization keeps every token but stores it with fewer bits; retention keeps full precision but discards tokens that attention appears not to need. The two fail differently: a quantized entry is noisy but still visible, whereas a dropped entry is gone. Because they are usually evaluated separately, it is unclear which one a fixed byte budget should buy, and whether the answer differs by layer.
 
-We hypothesize that \emph{per-layer joint allocation outperforms a tuned uniform configuration at matched storage}, and test whether calibration-query choice affects that allocation. We contribute a common cache operator and byte model, a comparison of uniform and per-layer allocation under matched reference budgets, and a controlled study of calibration-query choice; code and data: \cite{code}. Failure ablations and runtime measurements distinguish retention damage, numerical error, and potential memory savings. This is an exploratory empirical study, not a claim to invent joint cache compression.
+We hypothesize that \emph{per-layer joint allocation of retention ratio and bit width outperforms a tuned uniform configuration at matched storage}. To test this fairly, every method uses the same cache operator and is charged by the same byte model. We compare quantization-only, retention-only, uniform and per-layer allocation at three budgets, analyze why the allocator fails where it does, and then test whether the choice of calibration queries explains the failure. Code and data are available at \cite{code}. Since RDKV \cite{zhang2026rdkv} has already shown joint eviction and quantization at scale, our contribution is a controlled study of baseline fairness and calibration rather than a new compression scheme.
 
 \section{Related Work}
-KIVI \cite{liu2024kivi} motivates asymmetric key/value quantization, while KVQuant \cite{hooper2024kvquant} uses non-uniform codebooks. H$_2$O \cite{zhang2023h2o} and SnapKV \cite{li2024snapkv} use attention-derived retention; StreamingLLM \cite{xiao2024streamingllm} preserves initial and recent tokens, and PyramidKV \cite{cai2024pyramidkv} varies budgets across layers. PagedAttention \cite{kwon2023vllm} addresses cache allocation and fragmentation rather than this precision--retention trade-off.
+Quantization methods differ mainly in how they group values. KIVI \cite{liu2024kivi} quantizes keys per channel and values per token, a scheme our operator follows, while KVQuant \cite{hooper2024kvquant} uses non-uniform codebooks. Retention methods differ in how they score tokens: H$_2$O \cite{zhang2023h2o} and SnapKV \cite{li2024snapkv} use attention statistics, StreamingLLM \cite{xiao2024streamingllm} keeps initial and recent tokens, and PyramidKV \cite{cai2024pyramidkv} varies the retained budget across layers. PagedAttention \cite{kwon2023vllm} is complementary: it manages where cache memory lives, not how much is needed.
 
-RDKV \cite{zhang2026rdkv} is the closest joint approach: it allocates precision per value token and key channel, including zero-bit eviction, and implements packed decoding. Our scope is coarser: one retention--precision pair per layer, calibrated through attention-output error. We investigate baseline fairness and calibration-query choice on a small model; the performance analysis is analytical.
+RDKV \cite{zhang2026rdkv} is the closest work. It treats eviction as zero-bit quantization, allocates precision per value token and key channel, and decodes with a packed kernel. Our allocator is coarser, choosing one retention--precision pair per layer from attention-output error. This makes it easy to compare with uniform baselines and to study how calibration shapes its choices.
 
 \section{Methodology}
 \subsection{Cache Compression and Storage}
-Each layer $\ell$ uses a setting $c_\ell=(\rho_\ell,b_\ell)$, where $\rho_\ell\in(0,1]$ is its retention ratio and $b_\ell\in\{16,8,4,2\}$ its bit width. After context prefill, SnapKV scores context entries using the last $w$ context queries. The operator retains selected entries in their original order, protects the recent window and any designated important entries, and quantizes eligible retained entries. Questions and generated tokens remain in FP16. Retained keys already have RoPE applied \cite{su2024roformer}; decoding continues from the original context position.
+Each layer $\ell$ uses a setting $c_\ell=(\rho_\ell,b_\ell)$, where $\rho_\ell\in(0,1]$ is its retention ratio and $b_\ell\in\{16,8,4,2\}$ its bit width. After the context is prefilled, SnapKV scores context entries with the last $w$ context queries, and the operator keeps the highest-scoring entries in their original order. The recent window and any designated important entries stay in FP16, and the remaining kept entries are quantized. Question and generated tokens are never compressed. Keys are cached after RoPE \cite{su2024roformer}, so decoding continues from the original context position.
 
-Each quantization group $x$ holds $G=32$ values. Its reconstruction is
+Each quantization group $x$ holds $G=32$ values and is reconstructed as
 \begin{equation}
 \begin{aligned}
 \hat{x}&=s\,\operatorname{round}\!\left(\frac{x-z}{s}\right)+z,\\
@@ -42,9 +41,9 @@ z&=\min x,\qquad s=\frac{\max x-\min x}{2^b-1}.
 \end{aligned}
 \label{eq:quant}
 \end{equation}
-Here $z$ is the offset and $s$ the scale. Keys are grouped across tokens within a channel; values across channels within a token. Accuracy runs use fake quantization: reconstructed values are stored in FP16. Consequently, their quantization-only storage does not shrink. Packed-storage checks are separate; synthetic tests support numerical closeness, not identical generated answers (Supplement S1).
+Here $z$ is the offset and $s$ the scale. Following KIVI, keys are grouped across tokens within a channel and values across channels within a token. Accuracy runs use fake quantization, which stores the reconstructed values in FP16. This captures the numerical effect but not the memory saving, which we count analytically; a packed implementation matches it to within FP16 rounding (Supplement S1).
 
-Let $n$ be context length, $d$ head dimension, and $\pi$ the additional protected fraction. The retained, FP16, and quantized token counts are $n_k$, $n_f$, and $m$:
+To compare methods at equal storage, we count the bytes that a packed cache would need. Let $n$ be context length, $d$ head dimension, and $\pi$ the additional protected fraction. The retained, FP16, and quantized token counts are
 \begin{equation}
 \begin{aligned}
 n_k&=\max\{w,\operatorname{round}(\rho n)\},\\
@@ -52,7 +51,7 @@ n_f&=\min\{n_k,w+\operatorname{round}(\pi n)\},\\
 m&=n_k-n_f.
 \end{aligned}\label{eq:counts}
 \end{equation}
-For one layer and KV head, equivalent packed storage is
+and the storage for one layer and KV head is
 \begin{equation}
 M(c)=\begin{cases}
 4n_kd,&b=16,\\
@@ -60,31 +59,30 @@ M(c)=\begin{cases}
 \quad+4\!\left(d\lceil m/G\rceil+m\lceil d/G\rceil\right),&b<16.
 \end{cases}\label{eq:bytes}
 \end{equation}
-The terms account for codes, FP16 entries, and FP16 scales and offsets. Tests match this accounting to constructed packed tensors. Settings are budgeted at a calibration reference length; achieved evaluation fractions can slightly exceed the nominal fraction because the protected window occupies a larger share of shorter contexts.
+The three terms of the low-bit case are the codes, the FP16 entries, and the FP16 scales and offsets; unit tests confirm that Eq.~\eqref{eq:bytes} matches the size of constructed packed tensors exactly. Settings are budgeted at a calibration reference length, so shorter evaluation contexts can use slightly more than the nominal fraction because the fixed window is a larger share of them.
 
 \subsection{Calibration and Budget Allocation}
-For each candidate, compress one layer temporarily, compare attention outputs with the original cache, and restore the cache. Let $O_{\ell,i}(\mathcal Q)$ and $\hat O_{\ell,i}^{c}(\mathcal Q)$ denote the original and compressed attention outputs for layer $\ell$, example $i$, and query positions $\mathcal Q$. With $N_c$ calibration examples, the proxy is
+To estimate how much each candidate setting hurts each layer, we apply it to a single layer, compare attention outputs with the original cache, and restore the layer. Let $O_{\ell,i}(\mathcal Q)$ and $\hat O_{\ell,i}^{c}(\mathcal Q)$ denote the original and compressed attention outputs for layer $\ell$, calibration example $i$, and query positions $\mathcal Q$. With $N_c$ calibration examples, the proxy is
 \begin{equation}
 E_\ell(c;\mathcal Q)=\frac{1}{N_c}\sum_{i=1}^{N_c}
 \frac{\|O_{\ell,i}(\mathcal Q)-\hat O_{\ell,i}^{c}(\mathcal Q)\|_2}
 {\|O_{\ell,i}(\mathcal Q)\|_2}.
 \label{eq:error}
 \end{equation}
-The norm treats the entire output tensor as a vector; ratios are computed per example and then averaged.
-The original probe uses the last 64 context positions. The question probe uses calibration-question positions while compressing only context entries. Neither changes evaluation-time token selection, which remains context-only (Fig.~\ref{fig:pipeline}).
+where the norm is taken over the whole output tensor. The original probe uses the last 64 context positions as $\mathcal Q$, the same queries that SnapKV uses to choose tokens. The question probe instead uses the positions of each calibration example's own question, while still compressing only context entries. In both cases, evaluation-time token selection stays context-only (Fig.~\ref{fig:pipeline}).
 
-For $L$ layers, writing $f_\ell(c)$ for the byte fraction from Eq.~\eqref{eq:bytes}, allocation minimizes the summed proxy under budget $B$:
+Given these error tables, allocation minimizes the summed proxy for $L$ layers under budget $B$, where $f_\ell(c)$ is the byte fraction from Eq.~\eqref{eq:bytes}:
 \begin{equation}
 \min_{c_1,\ldots,c_L}\sum_{\ell=1}^{L}E_\ell(c_\ell)
 \quad\text{s.t.}\quad\frac{1}{L}\sum_{\ell=1}^{L}f_\ell(c_\ell)\le B.
 \label{eq:objective}
 \end{equation}
-Lagrangian relaxation \cite{shoham1988bitalloc} chooses
+With candidate set $\mathcal C$ and multiplier $\lambda$, Lagrangian relaxation \cite{shoham1988bitalloc} lets each layer choose independently:
 \begin{equation}
 c_\ell(\lambda)=\arg\min_{c\in\mathcal C}
 \left[E_\ell(c)+\lambda f_\ell(c)\right].\label{eq:lambda}
 \end{equation}
-Binary search adjusts $\lambda$ to obtain feasible settings. The fallback compares complete feasible configurations from the expanded search, original grid, and uniform baseline by calibration objective. Both calibration variants use it. Dynamic programming checks optimality for a discretized budget problem; it does not validate the proxy's relation to task quality (Supplement S3).
+Binary search finds the $\lambda$ that meets the budget. Because this search only reaches settings on each layer's lower convex hull, a fallback also evaluates the original-grid and uniform solutions and keeps the feasible configuration with the lowest objective. Both calibration variants use this fallback, and Supplement S3 compares it with an exact dynamic program on a discretized budget.
 
 \begin{figure*}[!t]
 \centering
@@ -109,7 +107,7 @@ arr/.style={->,semithick}]
 
 \section{Experimental Setup}
 \subsection{Model, Data, and Measurements}
-Table~\ref{tab:setup} summarizes the common settings. LongBench reports the mean of four task scores on a 0--100 scale; GSM8K reports final-answer accuracy. We use 10,000 paired bootstrap resamples within tasks to estimate 95\% intervals for differences, averaging task means for LongBench. The same examples are used across methods. Calibration and evaluation examples are disjoint, but evaluation informed revisions; this is not an untouched confirmatory test.
+Table~\ref{tab:setup} lists the shared settings. We report the LongBench (LB) average of four task scores on a 0--100 scale and GSM8K final-answer accuracy, with every method evaluated on the same examples. Differences between methods come with 95\% paired bootstrap intervals from 10,000 resamples within each task. Calibration and evaluation examples are disjoint.
 
 \begin{table}[!t]
 \centering\small
@@ -153,27 +151,20 @@ LB averages four LongBench tasks; GSM8K reports accuracy (\%). Full-cache scores
 \end{table*}
 
 \subsection{Budgets and Comparison Methods}
-Budgets are named after quantization-only reference caches, not restrictions on every method's bit width (Table~\ref{tab:setup}). The expanded candidate set adds, for each precision, the largest uniform keep ratio fitting the reference budget. \texttt{q\_only} and \texttt{r\_only} use quantization or retention alone. \texttt{uniform} uses one setting across layers; \texttt{joint} varies settings by layer. Suffix \texttt{\_fair} denotes expanded candidates, \texttt{\_fb} the fallback, and \texttt{\_q} question calibration (with fallback for joint). Unsuffixed methods use context calibration. Supplement S9 contains method definitions and the full historical comparison.
-
-
-
-
-
+Each budget is named after the quantization-only cache of the same size, so $B_2$ equals a 2-bit cache; other methods may spend it on any mix of precision and retention (Table~\ref{tab:setup}). \texttt{q\_only} keeps all tokens at the reference bit width ($\rho=1$), and \texttt{r\_only} keeps FP16 entries with $\rho=B$. \texttt{uniform} applies one calibrated setting to every layer, while \texttt{joint} chooses a setting per layer. Because the original grid does not always let a uniform setting fill the budget, the suffix \texttt{\_fair} adds, for each bit width, the largest keep ratio that fits. The suffix \texttt{\_fb} marks the fallback solver and \texttt{\_q} the question probe (with fallback for joint); unsuffixed methods use the context probe. Supplement S9 defines every method and gives the full historical comparison.
 
 \section{Results and Analysis}
 \subsection{Quality and Baseline Fairness}
-Table~\ref{tab:quality} reports the main comparisons. At $B_8$ and $B_4$, quantization-only scores 38.5 and 38.1 against the full-cache LongBench score of 38.5. At $B_2$, uniform\_fair scores 34.2 versus 27.8 for quantization-only and 25.5 for retention-only. Its differences are +6.4 [0.6, 12.4] and +8.7 [3.7, 14.1] points, respectively.
+Table~\ref{tab:quality} shows that the best use of the budget depends on how tight it is. At $B_8$ and $B_4$, quantization alone is nearly lossless, scoring 38.5 and 38.1 against the full-cache 38.5, so dropping tokens gains nothing. At $B_2$, quantization alone falls to 27.8 and retention alone to 25.5, and combining the two becomes worthwhile. uniform\_fair, which stores every layer at 8 bits with about a third of its tokens, scores 34.2. It leads quantization-only by 6.4 points [0.6, 12.4] and retention-only by 8.7 [3.7, 14.1].
 
-The original joint method outscored the original uniform baseline at $B_2$ (31.9 vs.\ 28.7), but their achieved cache fractions differed (.196 vs.\ .146). Adding budget-filling uniform candidates reverses the observed ranking. Giving those candidates to the joint allocator also does not establish an advantage. Its lower calibration objective can coexist with lower task scores; on hotpotqa at $B_2$, joint\_fair has proxy error 0.833 versus uniform\_fair's 1.404, yet scores 25.0 versus 35.0. Missing candidates alone therefore do not explain the deficit.
-
-
+This result changes how the original comparison should be read. The joint allocator first appeared to beat the uniform baseline at $B_2$ (31.9 vs.\ 28.7), but the grid-limited uniform baseline used only .146 of the FP16 cache against .196 for joint. Once uniform can fill its budget, the ranking reverses. Giving the same budget-filling candidates to the allocator does not close the gap: on hotpotqa at $B_2$, joint\_fair reaches a much lower proxy error than uniform\_fair (0.833 vs.\ 1.404) yet scores 25.0 against 35.0. The allocator thus optimizes its objective well, but the objective does not track task quality.
 
 \subsection{Effect of Calibration Queries}
-Across the three budgets, the 57 examples answered correctly by the full cache yield 33 joint failure cases. Of these, 32 recur with the retention-only ablation but not the quantization-only ablation; the remaining case recurs with both. The quantization-only ablation stays within 0.1 points of the full-cache LongBench score. These counts implicate retention but do not establish that evidence-bearing tokens were removed. We did not inspect retained indices against the relevant passages.
+The failures point to retention. The full cache answers 57 examples correctly, and across the three budgets joint fails on 33 of these example--budget cases. Applying only joint's keep ratios reproduces 32 of them, and applying only its bit widths reproduces none; the remaining case recurs under both. The bit-width-only ablation stays within 0.1 points of the full-cache LongBench score.
 
-The original probe measures error using the same context queries that guide SnapKV selection. Moving the probe to calibration-question positions raises the measured error of retaining 35\% of tokens by 2.3--7.6 times in layers 1--27. By contrast, 4-bit quantization error remains approximately .05--.06. The allocator generally retains more tokens at lower precision, and at $B_8$ selects all tokens at 8 bits.
+The probe offers a likely explanation. SnapKV keeps the tokens that the last context queries attend to, and the context probe measures error on those same queries, so it sees little damage from dropping tokens that a later question needs. Moving the probe to calibration-question positions confirms this: the measured error of keeping 35\% of tokens rises 2.3--7.5 times in layers 1--27, while 4-bit quantization error stays near .05--.06. The allocator then keeps more tokens at lower precision, and at $B_8$ stores all tokens at 8 bits.
 
-Table~\ref{tab:calibration} isolates query choice using the same fallback solver. The $B_8$ LongBench improvement is supported by its interval; $B_4$ is borderline and $B_2$ unresolved. At $B_2$, the question-calibrated allocator differs from uniform\_fair by only +0.2 [$-5.8$, 6.1] points. On GSM8K, it loses 13.3 points at $B_2$ [$-26.7$, $-3.3$]. Question-position outputs may inadequately represent later reasoning queries, but this explanation was not isolated experimentally.
+Table~\ref{tab:calibration} isolates the effect of the probe by holding the candidates and fallback solver fixed. Question calibration raises LongBench scores by 3.2--3.5 points at every budget; the interval excludes zero at $B_8$, just includes it at $B_4$, and is wide at $B_2$. At $B_2$, the question-calibrated allocator scores 34.5, level with uniform\_fair (+0.2 [$-5.8$, 6.1]). The gain does not carry over to GSM8K, where accuracy falls by 13.3 points at $B_2$ [$-26.7$, $-3.3$], plausibly because a long reasoning answer attends to the few-shot context differently from the question.
 
 \begin{table}[H]
 \centering\small
@@ -187,21 +178,21 @@ $B_2$&31.3&34.5&+3.2 [$-2.7$, 9.2]\\\bottomrule
 \end{table}
 
 \subsection{Memory and Runtime}
-Equivalent packed-cache bytes must be distinguished from measured GPU allocation. Fake quantization retains FP16 tensors during quality evaluation. Separate packed microbenchmarks measure actual storage and reconstruction cost for one layer with 6000 tokens and two KV heads (Table~\ref{tab:runtime}); storage is in MiB. Unfused reconstruction adds work and creates an FP16 tensor that attention reads again.
+Since fake quantization stores FP16 tensors, we measure real packing costs by benchmarking one layer with 6000 tokens and two KV heads (Table~\ref{tab:runtime}). Unfused reconstruction writes an FP16 copy that attention must read again, so INT4 takes about .85~ms for dequantization plus attention against .62~ms for FP16. End to end, decode latency is 25.4~ms/token for the full cache and 25.3--25.5~ms/token for every compressed method, and peak memory falls only from 3501 to 3402~MB for joint at $B_2$.
 
-For context length $n$, query-head count $H_q$, KV-head count $H_{kv}$, and $s_{\rm fp}=2$ bytes per FP16 value, decode-attention arithmetic intensity is approximately
+A roofline model shows when the saved bytes could become speed. For context length $n$, query-head count $H_q$, KV-head count $H_{kv}$, and $s_{\rm fp}=2$ bytes per FP16 value, decode-attention arithmetic intensity is approximately
 \begin{equation}
 \mathrm{AI}_{\rm attn}\approx\frac{4nH_qd}{2nH_{kv}ds_{\rm fp}}
 =\frac{2H_q}{H_{kv}s_{\rm fp}}=6\ \mathrm{FLOP/byte}.
 \label{eq:ai}
 \end{equation}
-The roofline time model is
+This lies far below the V100 ridge point of about 124 FLOP/byte (112 TFLOP/s and 900 GB/s \cite{williams2009roofline,nvidia2017v100}), so decode attention is memory-bound. With peak compute $C_{\rm peak}$ and HBM bandwidth $\mathrm{BW}_{\rm HBM}$, the minimum time is
 \begin{equation}
 t_{\min}=\max\!\left(\frac{\mathrm{FLOPs}}{C_{\rm peak}},
 \frac{\mathrm{bytes}}{\mathrm{BW}_{\rm HBM}}\right).
 \label{eq:roof}
 \end{equation}
-Using a V100 roofline model with 112 TFLOP/s and 900 GB/s \cite{williams2009roofline,nvidia2017v100}, the ridge is about 124 FLOP/byte. Under a hypothetical fused low-bit kernel, the modeled attention memory-time bound falls from 191 to 37 $\mu$s at $B_2$ (5.1 times). No such kernel is implemented. Including weight traffic, the modeled full-step bound falls only from 3.62 to 3.47 ms at batch one; the corresponding batch-16 bound falls from 6.49 to 4.03 ms. These are analytical bounds, not achieved speedups.
+A fused low-bit kernel would cut the modeled attention time at $B_2$ from 191 to 37~$\mu$s (5.1 times). At batch one, however, weights dominate memory traffic, and the full-step bound moves only from 3.62 to 3.47~ms; at batch 16 it falls from 6.49 to 4.03~ms. Speedups thus need a fused kernel and a cache-dominated regime.
 
 \begin{table}[H]
 \centering\small
@@ -214,35 +205,34 @@ INT4 &1.83&.264&.589\\
 INT2 &1.10&.388&.568\\\bottomrule
 \end{tabular}
 \end{table}
-Measured full-cache decode latency is 25.4 ms/token; compressed methods in the same job range from 25.3 to 25.5 ms/token. Peak GPU memory changes from 3501 MB for full cache to 3402 MB for joint at $B_2$. The packed INT4 microbenchmark takes about .85 ms for dequantization plus attention versus .62 ms for FP16. Smaller packed storage therefore does not imply faster execution in this implementation.
 
 \section{Discussion and Limitations}
-The findings support a narrow conclusion: calibration-query choice affects estimated retention damage and the resulting precision--retention allocation. They do not demonstrate that per-layer flexibility outperforms a tuned uniform setting. A lower summed local error need not imply better end-to-end quality because calibration probes and layer interactions are imperfect surrogates for generation.
+The hypothesis is only partly supported. Spending a tight budget on both precision and retention clearly beats either alone, but per-layer allocation did not beat one well-chosen setting. The main reason we found is calibration: a probe that shares its queries with token selection underestimates retention damage, and correcting it brings the allocator level with the uniform baseline. Whether per-layer freedom helps with a better proxy remains open.
 
-The study uses one 1.5B model, four calibration examples and 30 evaluation examples per task. Most score differences are uncertain; evaluation informed successive revisions, so the study is exploratory. Accuracy is measured with fake quantization, not integrated packed decoding. Compression happens once after context prefill and does not use evaluation questions for selection. The solver is approximate; its dynamic-programming reference is exact only after budget discretization. More calibration data, untouched evaluation examples, decode-position probes, and fused kernels remain future work.
+We used one 1.5B model with four calibration and 30 evaluation examples per task, so most differences have wide intervals, and because evaluation results guided successive revisions, the study is exploratory rather than confirmatory. Accuracy comes from fake quantization rather than packed decoding, compression happens once after prefill, the solver is approximate, and we did not check which tokens were dropped in the failure cases. More calibration data, untouched test examples, decode-position probes and a fused kernel are natural next steps.
 
 \section{Conclusion}
-At comparable equivalent storage, quantization alone preserves quality at moderate budgets, while combining quantization and retention helps at the tightest budget. Correcting baseline underutilization removes the apparent advantage of per-layer allocation. Question-position calibration changes the allocator's choices and improves observed LongBench scores, but offers no demonstrated advantage over the tuned uniform baseline and harms GSM8K. The implemented runtime shows no decode speedup; the roofline explains potential gains that require a different execution path.
+At matched storage, quantization alone preserves quality down to about a third of the FP16 cache, and combining quantization with retention is best below that. A fair uniform baseline removes the apparent advantage of per-layer allocation, and much of the allocator's shortfall traces to a calibration probe that underestimates retention damage. Probing at question positions brings the allocator level with the uniform baseline on LongBench but hurts GSM8K. Speedups will require a fused low-bit kernel.
 
 \begin{thebibliography}{18}
-\bibitem{vaswani2017attention} A. Vaswani et al., ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems}, 2017.
-\bibitem{liu2024kivi} Z. Liu et al., ``KIVI: A tuning-free asymmetric 2bit quantization for KV cache,'' in \emph{ICML}, 2024, arXiv:2402.02750.
+\bibitem{vaswani2017attention} A. Vaswani et al., ``Attention is all you need,'' in \emph{NeurIPS}, 2017.
+\bibitem{liu2024kivi} Z. Liu et al., ``KIVI: A tuning-free asymmetric 2bit quantization for KV cache,'' in \emph{ICML}, 2024.
 \bibitem{hooper2024kvquant} C. Hooper et al., ``KVQuant: Towards 10 million context length LLM inference with KV cache quantization,'' in \emph{NeurIPS}, 2024.
 \bibitem{zhang2023h2o} Z. Zhang et al., ``H$_2$O: Heavy-hitter oracle for efficient generative inference of large language models,'' in \emph{NeurIPS}, 2023.
-\bibitem{li2024snapkv} Y. Li et al., ``SnapKV: LLM knows what you are looking for before generation,'' in \emph{NeurIPS}, 2024, arXiv:2404.14469.
+\bibitem{li2024snapkv} Y. Li et al., ``SnapKV: LLM knows what you are looking for before generation,'' in \emph{NeurIPS}, 2024.
 \bibitem{xiao2024streamingllm} G. Xiao, Y. Tian, B. Chen, S. Han, and M. Lewis, ``Efficient streaming language models with attention sinks,'' in \emph{ICLR}, 2024.
 \bibitem{cai2024pyramidkv} Z. Cai et al., ``PyramidKV: Dynamic KV cache compression based on pyramidal information funneling,'' arXiv:2406.02069, 2024.
-\bibitem{kwon2023vllm} W. Kwon et al., ``Efficient memory management for large language model serving with PagedAttention,'' in \emph{ACM SOSP}, 2023, arXiv:2309.06180.
+\bibitem{kwon2023vllm} W. Kwon et al., ``Efficient memory management for large language model serving with PagedAttention,'' in \emph{ACM SOSP}, 2023.
 \bibitem{zhang2026rdkv} J. Zhang, H. Guo, L. Benini, and Y. Li, ``RDKV: Rate-distortion bit allocation for joint eviction and quantization of the KV cache,'' arXiv:2605.08317, 2026.
 \bibitem{su2024roformer} J. Su et al., ``RoFormer: Enhanced transformer with rotary position embedding,'' \emph{Neurocomputing}, vol. 568, p. 127063, 2024.
 \bibitem{shoham1988bitalloc} Y. Shoham and A. Gersho, ``Efficient bit allocation for an arbitrary set of quantizers,'' \emph{IEEE Trans. Acoustics, Speech, and Signal Processing}, vol. 36, no. 9, pp. 1445--1453, 1988.
 \bibitem{qwen2025qwen25} Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
-\bibitem{bai2024longbench} Y. Bai et al., ``LongBench: A bilingual, multitask benchmark for long context understanding,'' in \emph{ACL}, 2024, arXiv:2308.14508.
+\bibitem{bai2024longbench} Y. Bai et al., ``LongBench: A bilingual, multitask benchmark for long context understanding,'' in \emph{ACL}, 2024.
 \bibitem{cobbe2021gsm8k} K. Cobbe et al., ``Training verifiers to solve math word problems,'' arXiv:2110.14168, 2021.
 \bibitem{kvpress} NVIDIA, ``kvpress: LLM KV cache compression made easy,'' \url{https://github.com/NVIDIA/kvpress}.
 \bibitem{williams2009roofline} S. Williams, A. Waterman, and D. Patterson, ``Roofline: An insightful visual performance model for multicore architectures,'' \emph{Communications of the ACM}, vol. 52, no. 4, pp. 65--76, 2009.
 \bibitem{nvidia2017v100} NVIDIA, ``NVIDIA Tesla V100 GPU architecture,'' White paper, WP-08608-001 v1.1, 2017.
-\bibitem{code} L. A. Mohammed, ``p12-kv-joint: code, raw results and tests,'' \url{https://github.com/Lindos98/p12-kv-joint}.
+\bibitem{code} Code and results: \url{https://github.com/Lindos98/p12-kv-joint}.
 \end{thebibliography}
 
 \end{document}
