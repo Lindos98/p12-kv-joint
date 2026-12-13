@@ -50,6 +50,12 @@ reproduce_figures.ipynb   notebook that rebuilds the report's tables and figures
 
 ## Quick start: regenerate the report's tables and figures (CPU, no GPU, seconds)
 
+**Jupyter notebook:** open `reproduce_figures.ipynb` and run all cells (CPU, about 1 minute, needs the
+`requirements.txt` environment). It runs the tests and rebuilds every table and figure of the report and
+supplement from `results/` and `results_merged/`, writing to `notebook_outputs/`. Saved outputs are included.
+
+Without Jupyter:
+
 ```bash
 pip install numpy pandas matplotlib
 python scripts/print_tables.py                          # main score table (final numbers)
